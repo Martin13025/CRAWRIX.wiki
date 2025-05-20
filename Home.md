@@ -38,7 +38,7 @@ The current code can be modified but under the name of my author (Martin Daniels
 
 Sincerely, Web Developer Martin Daniels. 2025.
 
-Service is **mobile-friendly 📱**, has a **default dark theme 🌙**, and a **light theme ☀️** will be added soon.
+Service is **mobile-friendly 📱**, has a **default dark theme 🌙**.
 
 ---
 
