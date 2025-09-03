@@ -57,8 +57,8 @@ Service is **mobile-friendly 📱**, has a **default dark theme 🌙**.
 ### Step 1: Clone the repository
 
 ```bash
-git clone https://github.com/Martin13025/CrawlLab.git
-cd CrawlLab
+git clone https://github.com/Martin13025/Crawrix.git
+cd Crawrix
 ```
 
 ### Step 2: Install backend dependencies
