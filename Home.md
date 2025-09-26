@@ -31,12 +31,12 @@ For formatting and code style, **Prettier 🎨** and **ESLint 🔍** are used.
 The name Crawrix was not chosen by chance; it reflects the essence of the application - to scan entered queries and provide links to them as a response.
 The goal of this project is simple - to help people find what they need here and now. This tool is useful for both standard users, SEO analysts and web developers. 
 
-**What is the main difference from a regular search engine?** In a regular search engine, you cannot enter a query consisting of different unrelated query words. In Crawrix, the right site will be selected for each keyword. And this is not a service like "Search Engine SEO" such as SEOmoz or Zemrush. These services are aimed at professionals. The CrawlLab service is aimed at a standard user who needs to quickly find the necessary information. 
+**What is the main difference from a regular search engine?** In a regular search engine, you cannot enter a query consisting of different unrelated query words. In Crawrix, the right site will be selected for each keyword. And this is not a service like "Search Engine SEO" such as SEOmoz or Zemrush. These services are aimed at professionals. The Crawrix service is aimed at a standard user who needs to quickly find the necessary information. 
 
 Naturally, this service will continue to develop, new features and new service solutions will be added. The design of the application is convenient, adaptive for mobile devices.
 The current code can be modified but under the name of my author (Martin Daniels). Below you will find detailed information about installing all the necessary application dependencies and detailed information about past updates. The updates are also listed in the Changelog in the **README** file of the main project repository.
 
-Sincerely, Web Developer Martin Daniels. 2025.
+Sincerely, Fullstack Web Developer Martin Daniels. 2025.
 
 Service is **mobile-friendly 📱**, has a **default dark theme 🌙**.
 
@@ -104,6 +104,7 @@ Frontend runs at `http://localhost:3000`.
 
 The API parses links based on keywords (via POST request).  
 It uses **DuckDuckGo 🦆** and optionally **Yahoo 🟣** (aggressive mode).
+**{Aggressive Mode has been deleted}**
 
 > **Note**: Not intended for heavy production use.
 
