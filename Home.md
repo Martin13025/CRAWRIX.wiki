@@ -145,7 +145,8 @@ It uses **DuckDuckGo 🦆** and optionally **Yahoo 🟣** (aggressive mode).
 - `400 Bad Request`: Invalid input
 - `500 Internal Server Error`: Server error
 
-> ⚠️ Changes on external sites (DuckDuckGo, Yahoo) may affect parsing.
+> [!WARNING]
+Changes on external sites (DuckDuckGo, Yahoo) may affect parsing.
 
 ---
 
