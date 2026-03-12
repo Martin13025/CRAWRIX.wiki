@@ -106,7 +106,8 @@ The API parses links based on keywords (via POST request).
 It uses **DuckDuckGo 🦆** and optionally **Yahoo 🟣** (aggressive mode).
 **{Aggressive Mode has been deleted}**
 
-> **Note**: Not intended for heavy production use.
+> [!WARNING]
+**Note**: Not intended for heavy production use.
 
 ---
 
