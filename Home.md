@@ -1,244 +1,156 @@
----
+# Crawrix
 
-# Crawrix - Technical Documentation of Web Application
+Crawrix is a full-stack web application that scans a search query and links to relevant websites, handling each keyword separately.
 
-Welcome to the official documentation for **Crawrix**!  
-This project is a full-stack web application consisting of a **React ⚛️** frontend and backend on **Python 🐍 + Flask 🍶**.  
-Local development server used — **Vite ⚡**.  
-The project is divided into components.  
-Frontend code and server connections are written in **TSX 🧩** format.  
-For formatting and code style, **Prettier 🎨** and **ESLint 🔍** are used.  
-**tsconfig.json 🛠️** is configured for correct project compilation.
+- **Frontend:** React + TypeScript, built with Vite
+- **Backend:** Python + Flask (async), httpx and BeautifulSoup
+- **Code style:** ESLint and Prettier
+- **Live demo:** https://crawrix-frontend.vercel.app/
 
----
+The interface is responsive, mobile-friendly, uses a dark theme by default, and can be installed as a Progressive Web App.
 
-## 📋 Table of Contents
+> Detailed, versioned documentation lives in the repository: [`[docs/](https://github.com/babayaga0x/CRAWRIX-v4.0.0/tree/main/docs)`](https://github.com/babayaga0x/CRAWRIX-v4.0.0/tree/main/docs). This wiki is a short overview.
 
-- Mission
-- Installation Guide
-- Backend Setup
-- Frontend Setup
-- API Documentation
-- Endpoints
-- Usage
-- Backend Requirements
-- Updates
+## Contents
 
----
+- [Mission](#mission)
+- [Quick start](#quick-start)
+- [API](#api)
+- [Usage example](#usage-example)
+- [Backend requirements](#backend-requirements)
+- [Updates](#updates)
+- [License](#license)
 
-## 🎯 Mission
+## Mission
 
-The name Crawrix was not chosen by chance; it reflects the essence of the application - to scan entered queries and provide links to them as a response.
-The goal of this project is simple - to help people find what they need here and now. This tool is useful for both standard users, SEO analysts and web developers. 
+The goal of Crawrix is simple: help people find what they need here and now. It is useful for everyday users, SEO analysts and web developers.
 
-**What is the main difference from a regular search engine?** In a regular search engine, you cannot enter a query consisting of different unrelated query words. In Crawrix, the right site will be selected for each keyword. And this is not a service like "Search Engine SEO" such as SEOmoz or Zemrush. These services are aimed at professionals. The Crawrix service is aimed at a standard user who needs to quickly find the necessary information. 
+**How is it different from a regular search engine?** A regular search engine struggles with a query made of several unrelated words. Crawrix searches each keyword on its own, collects results from several sources and groups them by category.
 
-Naturally, this service will continue to develop, new features and new service solutions will be added. The design of the application is convenient, adaptive for mobile devices.
-The current code can be modified but under the name of my author (Martin Daniels). Below you will find detailed information about installing all the necessary application dependencies and detailed information about past updates. The updates are also listed in the Changelog in the **README** file of the main project repository.
+It is also not a professional SEO suite such as Moz or Semrush. Crawrix is aimed at a regular user who needs to find information quickly.
 
-Sincerely, Fullstack Web Developer Martin Daniels. 2025.
+The project will keep developing, with new features added over time.
 
-Service is **mobile-friendly 📱**, has a **default dark theme 🌙**.
+## Quick start
 
----
+You need Python 3, Node.js (npm included) and Git.
 
-## ⚙️ Installation Guide
-
-### 🔧 Prerequisites
-
-- **React ⚛️**, **Vite ⚡**, **TypeScript 🧩** (Node.js 🟢, npm 📦)
-- **Python 🐍 3.13.1**, **Flask 🍶**
-- **npm 📦**, **pip 🔧**
-
----
-
-## 🖥️ Backend Setup (Flask 🍶)
-
-### Step 1: Clone the repository
+### 1. Get the code
 
 ```bash
-git clone https://github.com/Martin13025/Crawrix.git
-cd Crawrix
+git clone https://github.com/babayaga0x/CRAWRIX-v4.0.0.git
+cd CRAWRIX-v4.0.0
 ```
 
-### Step 2: Install backend dependencies
+### 2. Run the backend
 
 ```bash
 cd server
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-```
-
-### Step 3: Run backend server
-
-```bash
-cd server
 python app.py
 ```
 
-Server runs at `http://localhost:5000`.
+The server runs at `http://127.0.0.1:5000`. Check it with `GET /ping` (returns `pong`).
 
----
+### 3. Run the frontend
 
-## 🖌️ Frontend Setup (React ⚛️ + Vite ⚡ + TypeScript 🧩)
-
-### Step 1: Install frontend dependencies
+In a second terminal, from the repository root:
 
 ```bash
-cd client
 npm install
-```
-
-### Step 2: Run frontend
-
-```bash
 npm run dev
 ```
 
-Frontend runs at `http://localhost:3000`.
+The frontend runs at `http://localhost:5173`.
 
----
+> By default the frontend calls the **production** backend. To use your local one, change `API_URL` in `src/features/search/searchApi.ts`. See [[Installation](https://github.com/babayaga0x/CRAWRIX-v4.0.0/blob/main/docs/installation.md)](https://github.com/babayaga0x/CRAWRIX-v4.0.0/blob/main/docs/installation.md).
 
-# 📚 API Documentation
+## API
 
-## 🔎 Overview
+The API takes a list of keywords and returns links for each of them. For every keyword it queries Bing, Yahoo, DuckDuckGo, Wikipedia, Reddit, Qwant and Stack Overflow, merges the results and assigns each link a category.
 
-The API parses links based on keywords (via POST request).  
-It uses **DuckDuckGo 🦆** and optionally **Yahoo 🟣** (aggressive mode).
-**{Aggressive Mode has been deleted}**
+> **Note:** not intended for heavy production use. The API is limited to 10 requests per minute per IP, and changes on external sites may affect parsing.
 
-> [!WARNING]
-**Note**: Not intended for heavy production use.
+### `POST /parse`
 
----
-
-# 🚀 Endpoints
-
-## `POST /parse`
-
-**Description**: Parses links for provided keywords.
-
-**Request Body**:
+Request:
 
 ```json
 {
-  "keywords": ["example keyword"],
-  "lang": "en",
-  "aggressive_mode": true
+  "keywords": ["python", "coffee"],
+  "lang": "en"
 }
 ```
 
-**Response**:
+- `keywords`: up to 10 strings, each up to 50 characters.
+- `lang`: UI language (`en` or `es`). Sent by the frontend, currently not used by the backend.
+
+Response:
 
 ```json
 [
   {
-    "keyword": "example keyword",
+    "keyword": "python",
     "links": [
-      "https://examplelink1.com",
-      "https://examplelink2.com"
+      {
+        "url": "https://www.python.org",
+        "title": "Welcome to Python.org",
+        "snippets": ["The official home of the Python Programming Language."],
+        "sources": ["bing"],
+        "type": "general"
+      }
     ]
   }
 ]
 ```
 
-**Status Codes**:
-- `200 OK`: Success
-- `400 Bad Request`: Invalid input
-- `500 Internal Server Error`: Server error
+`type` is one of `technical`, `discussion`, `knowledge`, `news`, `general`.
 
-> [!WARNING]
-Changes on external sites (DuckDuckGo, Yahoo) may affect parsing.
+Status codes:
 
----
+- `200 OK`: success
+- `400 Bad Request`: invalid input
+- `429 Too Many Requests`: rate limit exceeded
 
-## `GET /api/status`
+### `GET /ping`
 
-**Description**: Returns service status and uptime.
+Health check. Returns `pong`.
 
-**Response**:
+Full reference: [[API endpoints](https://github.com/babayaga0x/CRAWRIX-v4.0.0/blob/main/docs/api-endpoints.md)](https://github.com/babayaga0x/CRAWRIX-v4.0.0/blob/main/docs/api-endpoints.md).
 
-```json
-{
-  "status": "active",
-  "uptime": "10 days 5 hours"
-}
-```
-
----
-
-# 📖 Usage Example
-
-### 1. Send a POST request:
+## Usage example
 
 ```bash
-curl -X POST http://yourdomain.com/parse \
--H "Content-Type: application/json" \
--d '{"keywords": ["example search"], "lang": "es", "aggressive_mode": true}'
+curl -X POST http://127.0.0.1:5000/parse \
+  -H "Content-Type: application/json" \
+  -d '{"keywords": ["python", "coffee"], "lang": "en"}'
 ```
 
-### 2. Expected Response:
+In the web interface, enter keywords separated by commas, for example `python, coffee, football`. See the [[usage guide](https://github.com/babayaga0x/CRAWRIX-v4.0.0/blob/main/docs/usage.md)](https://github.com/babayaga0x/CRAWRIX-v4.0.0/blob/main/docs/usage.md).
 
-```json
-[
-  {
-    "keyword": "example search",
-    "links": [
-      "https://example1.com",
-      "https://example2.com"
-    ]
-  }
-]
-```
-
----
-
-# 🖥️ Usage
-
-### Start backend:
-
-```bash
-python app.py
-```
-
-### Start frontend:
-
-```bash
-npm run dev
-```
-
-- Frontend: `http://localhost:3000`
-- Backend API: `http://localhost:5000`
-
----
-
-# 🧩 Backend Requirements
+## Backend requirements
 
 Main Python dependencies:
 
-- **Flask 🍶**
-- **Flask-Cors 🔥**
-- **BeautifulSoup4 🍜**
-- **Requests 🛰️**
+- Flask (with async support)
+- Flask-Cors
+- Flask-Limiter
+- httpx
+- Requests
+- BeautifulSoup4
 
-From `requirements.txt`:
+The full pinned list is in [`[server/requirements.txt](https://github.com/babayaga0x/CRAWRIX-v4.0.0/blob/main/server/requirements.txt)`](https://github.com/babayaga0x/CRAWRIX-v4.0.0/blob/main/server/requirements.txt).
 
-```
-beautifulsoup4==4.12.3
-blinker==1.9.0
-certifi==2024.12.14
-charset-normalizer==3.4.1
-click==8.1.8
-colorama==0.4.6
-Flask==3.1.0
-Flask-Cors==5.0.0
-idna==3.10
-itsdangerous==2.2.0
-Jinja2==3.1.5
-MarkupSafe==3.0.2
-requests==2.32.3
-soupsieve==2.6
-urllib3==2.3.0
-Werkzeug==3.1.3
-gunicorn==21.2.0
-Flask-Limiter==3.12
-```
+## Updates
+
+See the [[Changelog](https://github.com/babayaga0x/CRAWRIX-v4.0.0/blob/554037d87a4da522a4942c31a1399b4a7258e4da/CHANGELOG.md)](https://github.com/babayaga0x/CRAWRIX-v4.0.0/blob/554037d87a4da522a4942c31a1399b4a7258e4da/CHANGELOG.md).
+
+## License
+
+Apache 2.0 with the Commons Clause. Commercial use requires written permission from the author. See the `README.md` and `LICENSE` in the repository.
+
+---
+
+Author: Martin Daniels, 2025.
