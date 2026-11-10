@@ -153,4 +153,4 @@ Apache 2.0 with the Commons Clause. Commercial use requires written permission f
 
 ---
 
-Author: Martin Daniels, 2025.
+Author: Martin Daniels, 2026.
