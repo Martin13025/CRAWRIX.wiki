@@ -149,7 +149,7 @@ See the [[Changelog](https://github.com/babayaga0x/CRAWRIX-v4.0.0/blob/554037d87
 
 ## License
 
-Apache 2.0 with the Commons Clause. Commercial use requires written permission from the author. See the `README.md` and `LICENSE` in the repository.
+MIT
 
 ---
 
